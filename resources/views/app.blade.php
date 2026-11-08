@@ -28,11 +28,11 @@
     @endif
 
     {{-- Preconnect for external fonts --}}
-    <link rel="preconnect" href="https://fonts.bunny.net" crossorigin>
+    {{-- <link rel="preconnect" href="https://fonts.bunny.net" crossorigin> --}}
 
     <!-- Fonts -->
-    <link rel="stylesheet" href="https://fonts.bunny.net/css2?family=Nunito:wght@400;600;700&display=swap">
-    <link rel="stylesheet" href="https://fonts.bunny.net/css2?family=Noto+Sans+Bengali:wght@400;600;700&display=swap">
+    {{-- <link rel="stylesheet" href="https://fonts.bunny.net/css2?family=Nunito:wght@400;600;700&display=swap"> --}}
+    {{-- <link rel="stylesheet" href="https://fonts.bunny.net/css2?family=Noto+Sans+Bengali:wght@400;600;700&display=swap"> --}}
 
     <!-- Scripts -->
     @routes
