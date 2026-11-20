@@ -42,7 +42,7 @@ class IndexController extends SiteController
                 ->where('active', true)
                 ->with('category')
                 ->latest()
-                ->limit(8)
+                // ->limit(8)
                 ->get()
             : collect();
 
