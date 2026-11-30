@@ -59,7 +59,7 @@
 
                 <div>
                     <label for="phone" class="mb-2 block text-xs font-bold uppercase tracking-wider text-site-text dark:text-site-text">
-                        {{ __('courier::site.track.phone_label') }} <span class="text-red-500">*</span>
+                        {{ __('courier::site.track.phone_label') }} (Only English) <span class="text-red-500">*</span>
                     </label>
                     <div class="relative">
                         <div class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3.5 text-site-muted">
