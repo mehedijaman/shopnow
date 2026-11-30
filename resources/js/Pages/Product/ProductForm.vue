@@ -170,6 +170,8 @@
                     <AppTipTapEditor
                         v-model="productStore.product.description"
                         editor-id="description"
+                        min-height="360px"
+                        max-height="800px"
                         :class="{ 'app-tip-tap-error': errorsFields.includes('description') }"
                         :file-upload-url="route('product.uploadEditorImage')"
                     />

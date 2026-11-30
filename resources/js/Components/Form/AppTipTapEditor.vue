@@ -275,14 +275,20 @@
         <editor-content
             v-show="!codeMode"
             :editor="editor"
-            class="relative m-0 max-h-[240px] min-h-[120px] overflow-auto wrap-break-word rounded-b-md border border-solid border-skin-neutral-7 bg-no-repeat px-1 py-1 font-sans text-xs leading-5 tracking-normal"
+            :style="{
+                '--editor-min-height': minHeight,
+                minHeight: minHeight,
+                maxHeight: maxHeight
+            }"
+            class="relative m-0 overflow-auto wrap-break-word rounded-b-md border border-solid border-skin-neutral-7 bg-no-repeat px-1 py-1 font-sans text-xs leading-5 tracking-normal"
         />
 
         <textarea
             v-show="codeMode"
             :id="editorId"
             v-model="htmlContent"
-            class="min-h-[240px] w-full rounded-b-md border border-solid border-skin-neutral-7 bg-skin-neutral-1 font-sans text-xs leading-5 tracking-normal"
+            :style="{ minHeight: minHeight, maxHeight: maxHeight }"
+            class="w-full rounded-b-md border border-solid border-skin-neutral-7 bg-skin-neutral-1 font-sans text-xs leading-5 tracking-normal"
             @input="syncEditor"
         >
         </textarea>
@@ -326,6 +332,14 @@ const props = defineProps({
     allowedFileTypes: {
         type: String,
         default: 'image/*'
+    },
+    minHeight: {
+        type: String,
+        default: '120px'
+    },
+    maxHeight: {
+        type: String,
+        default: '240px'
     }
 })
 
@@ -465,7 +479,7 @@ const addVideo = () => {
 }
 
 .ProseMirror {
-    min-height: 120px;
+    min-height: var(--editor-min-height, 120px);
     padding: 5px 10px;
     background-color: theme('colors.skin.neutral.1');
 }
