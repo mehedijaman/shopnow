@@ -31,6 +31,7 @@ class SiteOrderValidate extends Request
             'selected_address_id' => 'nullable|max:255',
             'address' => 'nullable|string|max:255',
             'country' => 'nullable|string|max:255',
+            'note' => 'nullable|string|max:2000',
             'payment_method' => [
                 'nullable',
                 Rule::in(['cod', 'sslcommerz']),

@@ -30,6 +30,7 @@ return [
         'phone' => 'Phone',
         'area' => 'Area',
         'delivery_address' => 'Delivery Address',
+        'special_note' => 'Special Note',
         'track_parcel' => 'Track Parcel',
         'track_this_order' => 'Track this order',
         'track_hint' => 'Use your order number and phone number.',

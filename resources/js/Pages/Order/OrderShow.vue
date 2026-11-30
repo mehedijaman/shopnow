@@ -152,8 +152,8 @@
             </div>
 
             <!-- Customer Notes Card -->
-            <OrderSectionCard v-if="order.notes" :title="__('order::admin.customer_notes')"
-                :description="__('order::admin.customer_notes_desc')" icon="ri-sticky-note-line"
+            <OrderSectionCard v-if="order.notes" :title="__('order::admin.note')"
+                :description="__('order::admin.note')" icon="ri-sticky-note-line"
                 icon-class="bg-amber-50 text-amber-600 ring-1 ring-amber-500/10">
                 <div
                     class="rounded-xl bg-amber-50/50 border border-amber-200/70 p-4 text-xs font-medium leading-relaxed text-amber-900 flex items-start gap-2.5">
@@ -423,9 +423,17 @@
                     </div>
                 </div>
 
+                <!-- Note (printed on the invoice) -->
+                <div v-if="order.notes"
+                    class="flex items-baseline gap-1.5 rounded border border-black bg-neutral-50 px-3 py-2 text-xs text-black printable-note">
+                    <span class="shrink-0 font-bold">{{ __('order::admin.note') }}:</span>
+                    <span class="font-semibold italic text-black break-words">{{ order.notes }}</span>
+                </div>
+
                 <!-- Printable Footer -->
                 <div class="border-t pt-2 text-center text-[11px] text-black no-print-footer">
-                    {{ __('order::admin.thank_you_footer') }}<span v-if="companyInfo.email"> {{ __('order::admin.support_inquiries_footer') }} {{ companyInfo.email }}.</span>
+                    <p v-if="invoiceFooterText" class="whitespace-pre-line">{{ invoiceFooterText }}</p>
+                    <p v-else>{{ __('order::admin.thank_you_footer') }}<span v-if="companyInfo.email"> {{ __('order::admin.support_inquiries_footer') }} {{ companyInfo.email }}.</span></p>
                 </div>
             </div>
 
@@ -806,6 +814,10 @@ const props = defineProps({
     defaultCourier: {
         type: String,
         default: 'steadfast',
+    },
+    invoiceFooterText: {
+        type: String,
+        default: '',
     },
 })
 

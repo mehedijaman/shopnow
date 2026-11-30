@@ -59,6 +59,7 @@ return [
     'discount_tk' => 'Discount (Tk)',
     'discount_from_promo' => 'Calculated from the promo code.',
     'shipping_tk' => 'Shipping (Tk)',
+    'note' => 'Note',
     'notes' => 'Notes',
     'notes_placeholder' => 'Internal notes for this order',
     'subtotal' => 'Subtotal',

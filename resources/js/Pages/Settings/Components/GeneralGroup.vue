@@ -28,6 +28,20 @@
                 {{ errors.admin_email }}
             </p>
         </div>
+
+        <div>
+            <AppLabel for="invoice_footer_text" :value="__('settings::admin.invoice_footer_text')" />
+            <p class="mb-1 text-xs text-skin-neutral-9">{{ __('settings::admin.invoice_footer_text_hint') }}</p>
+            <AppTextArea
+                id="invoice_footer_text"
+                v-model="form.invoice_footer_text"
+                :placeholder="__('settings::admin.invoice_footer_text_placeholder')"
+                :class="{ 'input-error': errorsFields.includes('invoice_footer_text') }"
+            />
+            <p v-if="errorsFields.includes('invoice_footer_text')" class="mt-1 text-sm text-red-500">
+                {{ errors.invoice_footer_text }}
+            </p>
+        </div>
     </div>
 </template>
 

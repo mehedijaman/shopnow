@@ -1,6 +1,7 @@
 <?php
 
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Cache;
 use Inertia\Testing\AssertableInertia as Assert;
 use Modules\Order\Enums\OrderStatus;
 use Modules\Order\Enums\ShipmentStatus;
@@ -10,6 +11,7 @@ use Modules\Product\Models\Product;
 use Modules\Product\Models\ProductCategory;
 use Modules\Product\Models\ProductVariation;
 use Modules\PromoCode\Models\PromoCode;
+use Modules\Settings\Models\Setting;
 use Modules\User\Models\User;
 use Spatie\Permission\Models\Role;
 use Tests\TestCase;
@@ -132,6 +134,24 @@ test('order show page can be rendered', function () {
                     ->where('name', $this->order->name)
                     ->etc()
             )
+    );
+});
+
+test('order show page passes the invoice footer text setting', function () {
+    Setting::updateOrCreate(
+        ['group' => 'general', 'key' => 'invoice_footer_text'],
+        ['value' => 'Custom invoice footer', 'type' => 'textarea'],
+    );
+    Cache::forget('settings');
+
+    $response = $this->loggedRequest->get('/admin/order/'.$this->order->id.'/show');
+
+    $response->assertStatus(200);
+
+    $response->assertInertia(
+        fn (Assert $page) => $page
+            ->component('Order/OrderShow')
+            ->where('invoiceFooterText', 'Custom invoice footer')
     );
 });
 

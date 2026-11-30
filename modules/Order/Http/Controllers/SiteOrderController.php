@@ -42,6 +42,11 @@ class SiteOrderController extends SiteController
             $items = $orderData['items'];
             unset($orderData['items']);
 
+            // Checkout posts the customer note as "note"; persist it in the
+            // order's "notes" column used by the order details and invoices.
+            $orderData['notes'] = $orderData['note'] ?? null;
+            unset($orderData['note']);
+
             $divisionId = $orderData['division_id'] ?? null;
             $districtId = $orderData['district_id'] ?? null;
             $upazilaId = $orderData['upazila_id'] ?? null;

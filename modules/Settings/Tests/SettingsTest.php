@@ -104,6 +104,21 @@ test('general settings can be updated', function () {
     ]);
 });
 
+test('general invoice footer text can be updated', function () {
+    $response = $this->loggedRequest->post('/admin/settings/general', [
+        'invoice_footer_text' => 'Thanks for shopping with us!',
+    ]);
+
+    $response->assertRedirect();
+    $response->assertSessionHas('success');
+
+    $this->assertDatabaseHas('settings', [
+        'group' => 'general',
+        'key' => 'invoice_footer_text',
+        'value' => 'Thanks for shopping with us!',
+    ]);
+});
+
 test('branding settings validation rejects empty site_name', function () {
     $response = $this->loggedRequest->post('/admin/settings/branding', [
         'site_name' => '',

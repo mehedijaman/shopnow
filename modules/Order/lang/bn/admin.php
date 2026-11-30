@@ -59,6 +59,7 @@ return [
     'discount_tk' => 'ছাড় (টাকা)',
     'discount_from_promo' => 'প্রোমো কোড থেকে গণনা করা হয়েছে।',
     'shipping_tk' => 'শিপিং (টাকা)',
+    'note' => 'নোট',
     'notes' => 'নোট',
     'notes_placeholder' => 'এই অর্ডারের অভ্যন্তরীণ নোট',
     'subtotal' => 'সাবটোটাল',

@@ -48,6 +48,7 @@ class SettingsGroupValidate extends Request
         return [
             'site_description' => 'nullable|string|max:500',
             'admin_email' => 'nullable|email|max:255',
+            'invoice_footer_text' => 'nullable|string|max:1000',
         ];
     }
 

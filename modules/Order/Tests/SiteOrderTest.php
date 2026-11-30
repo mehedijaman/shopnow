@@ -74,6 +74,31 @@ test('order can be placed via site', function () {
     ]);
 });
 
+test('checkout note is saved as order notes and shown on confirmation', function () {
+    $response = $this->post('/site-order-store', [
+        'name' => 'Note Customer',
+        'phone' => '01712345678',
+        'note' => 'Please call before delivery.',
+        'items' => [
+            [
+                'item' => ['id' => $this->physicalProduct->id, 'price' => 99.99],
+                'quantity' => 1,
+            ],
+        ],
+    ]);
+
+    $response->assertStatus(201);
+
+    $order = Order::where('name', 'Note Customer')->first();
+
+    expect($order)->not->toBeNull();
+    expect($order->notes)->toBe('Please call before delivery.');
+
+    $this->get('/order-confirm/'.$order->id)
+        ->assertStatus(200)
+        ->assertSee('Please call before delivery.');
+});
+
 test('order confirmation page loads', function () {
     $order = Order::create([
         'name' => 'John Doe',

@@ -45,6 +45,7 @@ class SettingSeeder extends Seeder
             // General
             ['group' => 'general', 'key' => 'site_description', 'value' => null, 'type' => 'textarea', 'label' => 'Site Description', 'is_public' => true, 'sort_order' => 1],
             ['group' => 'general', 'key' => 'admin_email', 'value' => null, 'type' => 'text', 'label' => 'Admin Email', 'description' => 'Receives order notification emails.', 'is_public' => false, 'sort_order' => 2],
+            ['group' => 'general', 'key' => 'invoice_footer_text', 'value' => null, 'type' => 'textarea', 'label' => 'Invoice Footer Text', 'description' => 'Shown at the bottom of printed and PDF invoices. Leave empty to use the default message.', 'is_public' => false, 'sort_order' => 3],
 
             // Branding
             ['group' => 'branding', 'key' => 'site_name', 'value' => 'ShopNow', 'type' => 'text', 'label' => 'Site Name', 'is_public' => true, 'sort_order' => 1],

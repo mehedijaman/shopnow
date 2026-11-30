@@ -484,10 +484,17 @@
         </table>
 
         <!-- Footer -->
+        @php
+            $invoiceFooterText = trim((string) setting('general.invoice_footer_text', ''));
+        @endphp
         <div class="footer">
-            Thank you for shopping with <strong>{{ config('app.name', 'ShopNow') }}</strong>!<br>
-            If you have any questions about this invoice, please contact our support team.<br>
-            <span style="font-size: 10px; color: #cbd5e1; margin-top: 10px; display: block;">This is a system-generated document. No physical signature is required.</span>
+            @if ($invoiceFooterText !== '')
+                {!! nl2br(e($invoiceFooterText)) !!}
+            @else
+                Thank you for shopping with <strong>{{ config('app.name', 'ShopNow') }}</strong>!<br>
+                If you have any questions about this invoice, please contact our support team.<br>
+                <span style="font-size: 10px; color: #cbd5e1; margin-top: 10px; display: block;">This is a system-generated document. No physical signature is required.</span>
+            @endif
         </div>
     </div>
 </body>

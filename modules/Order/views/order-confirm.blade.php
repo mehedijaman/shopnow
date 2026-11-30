@@ -140,6 +140,13 @@
                         </dl>
                     @endif
 
+                    @if ($order->notes)
+                        <dl class="items-center justify-between gap-4 sm:flex">
+                            <dt class="mb-1 font-normal text-site-muted dark:text-site-muted sm:mb-0">{{ __('order::site.confirm.special_note') }}</dt>
+                            <dd class="font-medium text-site-text dark:text-site-text sm:text-end">{{ $order->notes }}</dd>
+                        </dl>
+                    @endif
+
                     @if ($order->requires_shipping)
                         <dl class="items-center justify-between gap-4 sm:flex">
                             <dt class="mb-1 font-normal text-site-muted dark:text-site-muted sm:mb-0">{{ __('order::site.confirm.track_parcel') }}</dt>

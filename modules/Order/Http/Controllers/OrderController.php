@@ -124,6 +124,7 @@ class OrderController extends BackendController
             'order' => $this->transformOrder($order),
             'statuses' => OrderStatus::values(),
             'defaultCourier' => (string) (setting('courier.default_courier') ?: 'steadfast'),
+            'invoiceFooterText' => trim((string) setting('general.invoice_footer_text', '')),
         ]);
     }
 
