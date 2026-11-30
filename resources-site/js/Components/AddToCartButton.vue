@@ -205,11 +205,11 @@ function addToCart() {
     pushAddToCart(item, quantity.value)
 }
 
-function orderNow() {
+async function orderNow() {
     if (!canAddToCart.value) return
 
     const item = buildCartItem()
-    cartStore.addItem(item, quantity.value)
+    await cartStore.addItem(item, quantity.value)
     pushAddToCart(item, quantity.value)
 
     window.location.href = '/cart'
