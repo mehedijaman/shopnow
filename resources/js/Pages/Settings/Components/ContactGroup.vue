@@ -14,6 +14,21 @@
             :add-label="__('settings::admin.add_email')"
         />
 
+        <div>
+            <AppLabel for="website" :value="__('settings::admin.website')" />
+            <p class="mb-1 text-xs text-skin-neutral-9">{{ __('settings::admin.website_hint') }}</p>
+            <AppInputText
+                id="website"
+                type="text"
+                v-model="form.website"
+                :placeholder="__('settings::admin.website_placeholder')"
+                :class="{ 'input-error': errorsFields.includes('website') }"
+            />
+            <p v-if="errorsFields.includes('website')" class="mt-1 text-sm text-red-500">
+                {{ errors.website }}
+            </p>
+        </div>
+
         <RepeaterField
             v-model="form.address"
             :label="__('settings::admin.office_addresses')"
@@ -51,6 +66,7 @@
 
 <script setup>
 import { inject } from 'vue'
+import useFormErrors from '@/Composables/useFormErrors'
 import RepeaterField from './RepeaterField.vue'
 
 defineProps({
@@ -58,4 +74,5 @@ defineProps({
 })
 
 const form = inject('settingsForm')
+const { errors } = useFormErrors()
 </script>

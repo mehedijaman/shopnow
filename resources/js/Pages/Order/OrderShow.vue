@@ -232,7 +232,7 @@
                                     <span class="break-words">{{ companyInfo.address }}</span>
                                 </span>
                             </div>
-                            <div v-if="companyInfo.phone || companyInfo.email"
+                            <div v-if="companyInfo.phone || companyInfo.email || companyInfo.website"
                                 class="mt-0.5 flex flex-wrap items-center gap-x-3 gap-y-0.5 text-xs font-semibold text-black">
                                 <span v-if="companyInfo.phone" class="flex items-center gap-1">
                                     <i class="ri-phone-line text-black shrink-0"></i>
@@ -241,6 +241,10 @@
                                 <span v-if="companyInfo.email" class="flex items-center gap-1">
                                     <i class="ri-mail-line text-black shrink-0"></i>
                                     <span class="break-all">{{ companyInfo.email }}</span>
+                                </span>
+                                <span v-if="companyInfo.website" class="flex items-center gap-1">
+                                    <i class="ri-global-line text-black shrink-0"></i>
+                                    <span class="break-all">{{ companyInfo.website }}</span>
                                 </span>
                             </div>
                         </div>
@@ -842,6 +846,7 @@ const companyInfo = computed(() => {
         logo: branding.logo_url || null,
         phone: getFirstOrValue(contact.phone),
         email: getFirstOrValue(contact.email),
+        website: getFirstOrValue(contact.website),
         address: getFirstOrValue(contact.address),
     }
 })

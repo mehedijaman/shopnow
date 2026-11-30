@@ -150,6 +150,7 @@ class SettingsGroupValidate extends Request
             'working_hours' => 'nullable|array',
             'working_hours.*' => 'nullable|string|max:250',
             'google_map' => 'nullable|string|max:2000',
+            'website' => 'nullable|string|max:255',
         ];
     }
 

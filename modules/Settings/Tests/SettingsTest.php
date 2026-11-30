@@ -131,6 +131,7 @@ test('contact settings save multiple phone and email values', function () {
     $response = $this->loggedRequest->post('/admin/settings/contact', [
         'phone' => ['01712345678', '01812345678'],
         'email' => ['info@shop.com', 'support@shop.com'],
+        'website' => 'https://shop.example.com',
     ]);
 
     $response->assertRedirect();
@@ -138,6 +139,12 @@ test('contact settings save multiple phone and email values', function () {
 
     $phone = Setting::where(['group' => 'contact', 'key' => 'phone'])->first();
     $this->assertEquals(['01712345678', '01812345678'], json_decode($phone->getRawOriginal('value'), true));
+
+    $this->assertDatabaseHas('settings', [
+        'group' => 'contact',
+        'key' => 'website',
+        'value' => 'https://shop.example.com',
+    ]);
 });
 
 test('homepage featured category products toggle can be saved', function () {

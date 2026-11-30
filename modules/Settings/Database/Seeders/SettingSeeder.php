@@ -61,6 +61,7 @@ class SettingSeeder extends Seeder
             ['group' => 'contact', 'key' => 'whatsapp', 'value' => '[]', 'type' => 'repeater', 'label' => 'WhatsApp Numbers', 'is_public' => true, 'sort_order' => 4],
             ['group' => 'contact', 'key' => 'working_hours', 'value' => '[]', 'type' => 'repeater', 'label' => 'Working Hours', 'is_public' => true, 'sort_order' => 5],
             ['group' => 'contact', 'key' => 'google_map', 'value' => null, 'type' => 'textarea', 'label' => 'Google Map Embed', 'is_public' => true, 'sort_order' => 6],
+            ['group' => 'contact', 'key' => 'website', 'value' => null, 'type' => 'text', 'label' => 'Website', 'is_public' => true, 'sort_order' => 7],
 
             // Social
             ['group' => 'social', 'key' => 'facebook', 'value' => null, 'type' => 'text', 'label' => 'Facebook', 'is_public' => true, 'sort_order' => 1],

@@ -155,6 +155,24 @@ test('order show page passes the invoice footer text setting', function () {
     );
 });
 
+test('order show page shares the contact website setting', function () {
+    Setting::updateOrCreate(
+        ['group' => 'contact', 'key' => 'website'],
+        ['value' => 'https://shop.example.com', 'type' => 'text'],
+    );
+    Cache::forget('settings');
+
+    $response = $this->loggedRequest->get('/admin/order/'.$this->order->id.'/show');
+
+    $response->assertStatus(200);
+
+    $response->assertInertia(
+        fn (Assert $page) => $page
+            ->component('Order/OrderShow')
+            ->where('contact.website', 'https://shop.example.com')
+    );
+});
+
 test('order status can be updated', function () {
     $response = $this->loggedRequest->from('/admin/order')->patch('/admin/order/'.$this->order->id.'/status', [
         'status' => 'processing',
