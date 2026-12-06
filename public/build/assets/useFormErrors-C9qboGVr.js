@@ -1,1 +1,0 @@
-import{M as e,x as t}from"./preload-helper-BMl8izVq.js";import{s as n}from"./app-CIGfGkMm.js";e();function r(){let e=t(()=>n().props.errors);return{errors:e,errorsFields:t(()=>Object.keys(e.value))}}export{r as t};

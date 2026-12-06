@@ -71,7 +71,7 @@
     }
 @endphp
 
-<div class="group relative  flex w-full flex-col overflow-hidden rounded-md sm:rounded-md bg-site-surface shadow-sm ring-1 ring-site-border/80 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lg dark:bg-site-surface-muted dark:ring-site-border">
+<div class="group relative  flex w-full flex-col overflow-hidden rounded-md sm:rounded-md bg-site-surface shadow-sm border border-site-divider transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lg dark:bg-site-surface-muted dark:border-site-divider">
     {{-- Image --}}
     <a href="{{ route('shop.product', [$product->id, $product->slug]) }}" class="relative block aspect-square w-full overflow-hidden {{ !$product->image_url ? 'bg-site-surface-muted dark:bg-site-surface-muted' : 'bg-site-surface-muted dark:bg-site-surface-muted/50' }}">
         @php
